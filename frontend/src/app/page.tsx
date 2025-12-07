@@ -25,12 +25,12 @@ export default function Home() {
         <header className="text-center mb-12 animate-fade-in">
           <h1 className="text-4xl sm:text-5xl font-bold mb-4">
             <span className="text-gradient">Glicko-2</span>
-            <span className="text-white/90"> Calculator</span>
+            <span className="text-gray-900"> Calculator</span>
           </h1>
-          <p className="text-white/70 text-lg max-w-2xl mx-auto">
+          <p className="text-gray-700 text-lg max-w-2xl mx-auto">
             Glicko-2レーティングシステムの各種計算ツール
           </p>
-          <div className="mt-4 text-sm font-mono text-white/60">
+          <div className="mt-4 text-sm font-mono text-gray-600">
             レート = 50 + 7.5 × (μ - 2φ)
           </div>
         </header>
@@ -46,8 +46,8 @@ export default function Home() {
                 transition-all duration-300 flex items-center gap-2
                 ${
                   activeTab === tab.id
-                    ? "bg-gradient-to-r from-accent-cyan/20 to-accent-magenta/20 border border-accent-cyan/50 text-white shadow-lg shadow-accent-cyan/10"
-                    : "glass text-white/70 hover:text-white hover:bg-white/10"
+                    ? "bg-gradient-to-r from-accent-cyan/20 to-accent-magenta/20 border border-accent-cyan/50 text-gray-900 shadow-lg shadow-accent-cyan/10"
+                    : "glass text-gray-700 hover:text-gray-900 hover:bg-gray-50"
                 }
               `}
             >
@@ -66,7 +66,7 @@ export default function Home() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-16 text-center text-white/50 text-sm">
+        <footer className="mt-16 text-center text-gray-500 text-sm">
           <p>Glicko-2 Rating System Calculator</p>
         </footer>
       </div>

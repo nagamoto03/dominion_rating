@@ -11,12 +11,22 @@
 }
 
 body {
-  color: var(--foreground);
+  color: #1a1a1a;
   background: linear-gradient(135deg, var(--background-start) 0%, var(--background-end) 100%);
   min-height: 100vh;
 }
 
-@layer utilities {
+/* ページ全体のテキスト色を黒に（カード内は個別に設定） */
+main {
+  color: #1a1a1a;
+}
+
+main header,
+main footer {
+  color: #1a1a1a;
+}
+
+@layer components {
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-cyan via-accent-magenta to-accent-gold;
   }
@@ -34,7 +44,13 @@ body {
     padding: 0.75rem 1rem;
     border-radius: 0.75rem;
     border-width: 1px;
-    /* ホバー時の色変更を防ぐため、transition-propertyを削除 */
+    background-color: white;
+    border-color: #d1d1d1;
+    color: #1a1a1a;
+  }
+  
+  .input-field::placeholder {
+    color: rgba(0, 0, 0, 0.5);
   }
   
   .btn-primary {
@@ -48,248 +64,212 @@ body {
   
   .card {
     @apply glass rounded-2xl p-6 glass-hover;
+    color: #1a1a1a;
+  }
+  
+  .card h2,
+  .card h3 {
+    color: #1a1a1a;
+  }
+  
+  .card p,
+  .card label {
+    color: #4a4a4a;
+  }
+  
+  /* テーブルのスタイル */
+  .card table {
+    background-color: white;
+  }
+  
+  .card table thead {
+    background-color: #f5f5f5;
+  }
+  
+  .card table thead th {
+    color: #1a1a1a;
+  }
+  
+  .card table tbody tr {
+    background-color: white;
+  }
+  
+  .card table tbody tr:hover {
+    background-color: #f9f9f9;
+  }
+  
+  .card table tbody td {
+    color: #1a1a1a;
   }
 }
 
-/* 入力フィールドのスタイル - 白背景に黒文字 */
-input.input-field,
-input[type="number"].input-field,
-input[type="text"].input-field {
-  background-color: white !important;
-  background: white !important;
-  border-color: #d1d1d1 !important;
-  color: #1a1a1a !important;
-  -webkit-text-fill-color: #1a1a1a !important;
-}
-
-input.input-field::placeholder,
-input[type="number"].input-field::placeholder,
-input[type="text"].input-field::placeholder {
-  color: rgba(0, 0, 0, 0.5) !important;
-}
-
-/* ホバー時も白背景・黒文字を維持 */
-input.input-field:hover,
-input.input-field:hover:focus,
-input.input-field:hover:focus-visible,
-input.input-field:hover:active,
-input[type="number"].input-field:hover,
-input[type="number"].input-field:hover:focus,
-input[type="number"].input-field:hover:focus-visible,
-input[type="number"].input-field:hover:active,
-input[type="text"].input-field:hover,
-input[type="text"].input-field:hover:focus,
-input[type="text"].input-field:hover:focus-visible,
-input[type="text"].input-field:hover:active {
-  background-color: white !important;
-  background: white !important;
-  color: #1a1a1a !important;
-  -webkit-text-fill-color: #1a1a1a !important;
-  border-color: #d1d1d1 !important;
-}
-
-/* すべてのinput要素のホバー時も白背景・黒文字を維持 */
-input[type="number"]:hover,
-input[type="text"]:hover {
-  background-color: white !important;
-  background: white !important;
-  color: #1a1a1a !important;
-  -webkit-text-fill-color: #1a1a1a !important;
-}
-
-/* フォーカス時も白背景・黒文字を維持（ボーダーのみ変更） */
-input.input-field:focus,
-input.input-field:focus-visible,
-input.input-field:active,
-input.input-field:focus-within,
-input[type="number"].input-field:focus,
-input[type="number"].input-field:focus-visible,
-input[type="number"].input-field:active,
-input[type="text"].input-field:focus,
-input[type="text"].input-field:focus-visible,
-input[type="text"].input-field:active {
-  background-color: white !important;
-  background: white !important;
-  color: #1a1a1a !important;
-  -webkit-text-fill-color: #1a1a1a !important;
-  outline: none !important;
-}
-
-/* フォーカス時のみボーダーを変更（ホバー時は変更しない） */
-input.input-field:focus:not(:hover),
-input.input-field:focus-visible:not(:hover),
-input[type="number"].input-field:focus:not(:hover),
-input[type="number"].input-field:focus-visible:not(:hover),
-input[type="text"].input-field:focus:not(:hover),
-input[type="text"].input-field:focus-visible:not(:hover) {
-  border-color: rgba(34, 211, 238, 0.5) !important;
-  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2) !important;
-}
-
-/* ホバー時はフォーカス時のボーダー変更も無効化 */
-input.input-field:hover:focus,
-input.input-field:hover:focus-visible,
-input[type="number"].input-field:hover:focus,
-input[type="number"].input-field:hover:focus-visible,
-input[type="text"].input-field:hover:focus,
-input[type="text"].input-field:hover:focus-visible {
-  border-color: #d1d1d1 !important;
-  box-shadow: none !important;
-}
-
-/* ブラウザの自動入力時の背景色を制御 - 白背景に黒文字 */
-input.input-field:-webkit-autofill,
-input.input-field:-webkit-autofill:hover,
-input.input-field:-webkit-autofill:focus,
-input.input-field:-webkit-autofill:active,
-input[type="number"].input-field:-webkit-autofill,
-input[type="number"].input-field:-webkit-autofill:hover,
-input[type="number"].input-field:-webkit-autofill:focus,
-input[type="number"].input-field:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 30px white inset !important;
-  -webkit-text-fill-color: #1a1a1a !important;
-  caret-color: #1a1a1a !important;
-  background-color: white !important;
-  background: white !important;
-}
-
-/* カードとテーブルのテキスト色を黒に */
-.card,
-.card * {
-  color: #1a1a1a !important;
-}
-
-.card h2,
-.card h3 {
-  color: #1a1a1a !important;
-}
-
-.card p,
-.card label {
-  color: #4a4a4a !important;
-}
-
-/* テーブルのスタイル */
-table {
-  background-color: white !important;
-}
-
-table thead {
-  background-color: #f5f5f5 !important;
-}
-
-table thead th {
-  color: #1a1a1a !important;
-}
-
-table tbody tr {
-  background-color: white !important;
-}
-
-table tbody tr:hover {
-  background-color: #f9f9f9 !important;
-}
-
-table tbody td {
-  color: #1a1a1a !important;
-}
-
-/* テーブルヘッダーの背景色クラスも上書き */
-.bg-midnight-950\/60,
-.bg-midnight-950\/90 {
-  background-color: #f5f5f5 !important;
-}
-
-.bg-midnight-950\/60 *,
-.bg-midnight-950\/90 * {
-  color: #1a1a1a !important;
-}
-
-/* その他の背景色クラスも白背景に */
-.bg-white\/5,
-.bg-white\/10 {
-  background-color: #f9f9f9 !important;
-}
-
-.bg-white\/5 *,
-.bg-white\/10 * {
-  color: #1a1a1a !important;
-}
-
-/* ボーダーの色も調整 */
-.border-white\/10,
-.border-white\/20,
-.border-white\/5 {
-  border-color: #e5e5e5 !important;
-}
-
-/* テーブルのボーダー */
-.border-b.border-white\/10,
-.border-b.border-white\/20,
-.border-b.border-white\/5 {
-  border-bottom-color: #e5e5e5 !important;
-}
-
-/* カード内の小さなカード（glassクラス）も白背景・黒文字 */
-.glass {
-  background-color: white !important;
-}
-
-.glass * {
-  color: #1a1a1a !important;
-}
-
-/* ラベルと説明文 */
-label {
-  color: #4a4a4a !important;
-}
-
-/* テキストの色を上書き */
-.text-white,
-.text-white\/80,
-.text-white\/90,
-.text-white\/70,
-.text-white\/60,
-.text-white\/40 {
-  color: #1a1a1a !important;
-}
-
-/* 説明文は少し薄く */
-.text-white\/70,
-.text-white\/60 {
-  color: #6b6b6b !important;
-}
-
-.text-white\/40 {
-  color: #9a9a9a !important;
-}
-
-/* エラーメッセージとメッセージボックス */
-.bg-red-500\/20 {
-  background-color: #fee2e2 !important;
-  border-color: #fca5a5 !important;
-}
-
-.bg-red-500\/20 * {
-  color: #991b1b !important;
-}
-
-.bg-green-500\/20 {
-  background-color: #dcfce7 !important;
-  border-color: #86efac !important;
-}
-
-.bg-green-500\/20 * {
-  color: #166534 !important;
-}
-
-.bg-yellow-500\/20 {
-  background-color: #fef3c7 !important;
-  border-color: #fde047 !important;
-}
-
-.bg-yellow-500\/20 * {
-  color: #854d0e !important;
+@layer utilities {
+  /* 入力フィールドのホバー・フォーカス時のスタイル */
+  input.input-field:hover,
+  input.input-field:hover:focus,
+  input.input-field:hover:focus-visible,
+  input.input-field:hover:active,
+  input[type="number"].input-field:hover,
+  input[type="number"].input-field:hover:focus,
+  input[type="number"].input-field:hover:focus-visible,
+  input[type="number"].input-field:hover:active,
+  input[type="text"].input-field:hover,
+  input[type="text"].input-field:hover:focus,
+  input[type="text"].input-field:hover:focus-visible,
+  input[type="text"].input-field:hover:active {
+    background-color: white;
+    color: #1a1a1a;
+    border-color: #d1d1d1;
+  }
+  
+  input.input-field:focus,
+  input.input-field:focus-visible,
+  input.input-field:active,
+  input[type="number"].input-field:focus,
+  input[type="number"].input-field:focus-visible,
+  input[type="number"].input-field:active,
+  input[type="text"].input-field:focus,
+  input[type="text"].input-field:focus-visible,
+  input[type="text"].input-field:active {
+    background-color: white;
+    color: #1a1a1a;
+    outline: none;
+  }
+  
+  input.input-field:focus:not(:hover),
+  input.input-field:focus-visible:not(:hover),
+  input[type="number"].input-field:focus:not(:hover),
+  input[type="number"].input-field:focus-visible:not(:hover),
+  input[type="text"].input-field:focus:not(:hover),
+  input[type="text"].input-field:focus-visible:not(:hover) {
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2);
+  }
+  
+  input.input-field:hover:focus,
+  input.input-field:hover:focus-visible,
+  input[type="number"].input-field:hover:focus,
+  input[type="number"].input-field:hover:focus-visible,
+  input[type="text"].input-field:hover:focus,
+  input[type="text"].input-field:hover:focus-visible {
+    border-color: #d1d1d1;
+    box-shadow: none;
+  }
+  
+  /* ブラウザの自動入力時の背景色を制御（-webkit-autofillは!importantが必要な場合がある） */
+  input.input-field:-webkit-autofill,
+  input.input-field:-webkit-autofill:hover,
+  input.input-field:-webkit-autofill:focus,
+  input.input-field:-webkit-autofill:active,
+  input[type="number"].input-field:-webkit-autofill,
+  input[type="number"].input-field:-webkit-autofill:hover,
+  input[type="number"].input-field:-webkit-autofill:focus,
+  input[type="number"].input-field:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset;
+    -webkit-text-fill-color: #1a1a1a;
+    caret-color: #1a1a1a;
+    background-color: white;
+  }
+  
+  /* Tailwindクラスの上書き - より具体的なセレクタを使用 */
+  .card .bg-midnight-950\/60,
+  .card .bg-midnight-950\/90 {
+    background-color: #f5f5f5;
+  }
+  
+  .card .bg-midnight-950\/60 *,
+  .card .bg-midnight-950\/90 * {
+    color: #1a1a1a;
+  }
+  
+  .card .bg-white\/5,
+  .card .bg-white\/10 {
+    background-color: #f9f9f9;
+  }
+  
+  .card .bg-white\/5 *,
+  .card .bg-white\/10 * {
+    color: #1a1a1a;
+  }
+  
+  .card .border-white\/10,
+  .card .border-white\/20,
+  .card .border-white\/5 {
+    border-color: #e5e5e5;
+  }
+  
+  .card .border-b.border-white\/10,
+  .card .border-b.border-white\/20,
+  .card .border-b.border-white\/5 {
+    border-bottom-color: #e5e5e5;
+  }
+  
+  /* カード内のテキスト色を設定 */
+  .card {
+    color: #1a1a1a;
+  }
+  
+  .card h2,
+  .card h3,
+  .card h4 {
+    color: #1a1a1a;
+  }
+  
+  .card p {
+    color: #1a1a1a;
+  }
+  
+  .card label {
+    color: #4a4a4a;
+  }
+  
+  .card .text-white,
+  .card .text-white\/80,
+  .card .text-white\/90 {
+    color: #1a1a1a;
+  }
+  
+  .card .text-white\/70,
+  .card .text-white\/60 {
+    color: #6b6b6b;
+  }
+  
+  .card .text-white\/40 {
+    color: #9a9a9a;
+  }
+  
+  /* テーブル内のテキスト */
+  .card table td,
+  .card table th {
+    color: #1a1a1a;
+  }
+  
+  .card .bg-red-500\/20 {
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+  }
+  
+  .card .bg-red-500\/20 * {
+    color: #991b1b;
+  }
+  
+  .card .bg-green-500\/20 {
+    background-color: #dcfce7;
+    border-color: #86efac;
+  }
+  
+  .card .bg-green-500\/20 * {
+    color: #166534;
+  }
+  
+  .card .bg-yellow-500\/20 {
+    background-color: #fef3c7;
+    border-color: #fde047;
+  }
+  
+  .card .bg-yellow-500\/20 * {
+    color: #854d0e;
+  }
 }
 
 /* Custom scrollbar */
